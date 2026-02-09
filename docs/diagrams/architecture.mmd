@@ -1,0 +1,34 @@
+graph LR
+    subgraph "FastAPI 應用層"
+        A[main.py] --> B[路由模組]
+        B --> B1[health.py]
+        B --> B2[items.py]
+    end
+    
+    subgraph "業務邏輯層"
+        B2 --> C[ItemStore]
+        C --> D[記憶體儲存]
+    end
+    
+    subgraph "資料模型層"
+        E[Item Model] --> C
+        F[ItemCreate] --> B2
+        G[ItemResponse] --> B2
+    end
+    
+    subgraph "背景任務層"
+        A --> H[APScheduler]
+        H --> I[print_current_time]
+        I --> J[日誌系統]
+    end
+    
+    subgraph "測試層"
+        K[test_health.py] --> B1
+        L[test_items.py] --> B2
+    end
+    
+    style A fill:#667eea,stroke:#333,stroke-width:2px,color:#fff
+    style H fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
+    style C fill:#f093fb,stroke:#333,stroke-width:2px
+    style K fill:#4facfe,stroke:#333,stroke-width:2px
+    style L fill:#4facfe,stroke:#333,stroke-width:2px

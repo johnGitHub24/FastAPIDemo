@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Demo - 文件索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .doc-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 2px solid transparent;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+        
+        .doc-card h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .doc-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .quick-links {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+        
+        .quick-links h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .link-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-align: center;
+        }
+        
+        .link-item:hover {
+            background: #e3f2fd;
+        }
+        
+        .directory-structure {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        
+        .directory-structure .dir {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .directory-structure .file {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 FastAPI Demo</h1>
+            <div class="subtitle">快速上手與入門學習專案</div>
+        </header>
+        
+        <!-- 專案結構 -->
+        <div class="section">
+            <h2>📁 專案結構</h2>
+            <div class="doc-grid">
+                <a href="html/project_structure.html" class="doc-card">
+                    <div class="icon">📁</div>
+                    <h3>專案結構說明</h3>
+                    <p>完整的專案目錄結構、模組說明、執行流程和依賴關係圖。包含互動式 Mermaid 圖表。</p>
+                    <span class="badge">推薦查看</span>
+                </a>
+                
+                <a href="html/architecture.html" class="doc-card">
+                    <div class="icon">🏗️</div>
+                    <h3>系統架構圖</h3>
+                    <p>完整的系統架構圖，包含 Mermaid 互動式圖表、架構層級說明、技術棧介紹和 API 端點列表。</p>
+                    <span class="badge">必讀</span>
+                </a>
+                
+                <a href="html/workflow.html" class="doc-card">
+                    <div class="icon">🔄</div>
+                    <h3>工作流程圖</h3>
+                    <p>完整的工作流程 Mermaid 圖表，展示從 API 請求到背景任務執行的完整流程。</p>
+                    <span class="badge">推薦查看</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- API 文檔 -->
+        <div class="section">
+            <h2>📚 API 文檔</h2>
+            <div class="doc-grid">
+                <a href="../README.md" class="doc-card" target="_blank">
+                    <div class="icon">📖</div>
+                    <h3>專案 README</h3>
+                    <p>完整的專案說明文檔，包含安裝、啟動、API 端點說明和使用範例。</p>
+                    <span class="badge">必讀</span>
+                </a>
+                
+                <a href="http://localhost:8000/docs" class="doc-card" target="_blank">
+                    <div class="icon">📝</div>
+                    <h3>Swagger API 文檔</h3>
+                    <p>互動式 API 文檔，可以直接測試所有 API 端點（需啟動服務）。</p>
+                    <span class="badge">互動式</span>
+                </a>
+                
+                <a href="http://localhost:8000/redoc" class="doc-card" target="_blank">
+                    <div class="icon">📄</div>
+                    <h3>ReDoc API 文檔</h3>
+                    <p>美觀的 API 文檔視圖，提供完整的 API 說明（需啟動服務）。</p>
+                    <span class="badge">互動式</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 圖表檔案 -->
+        <div class="section">
+            <h2>📊 圖表檔案</h2>
+            <div class="doc-grid">
+                <a href="diagrams/project_structure.mmd" class="doc-card">
+                    <div class="icon">📁</div>
+                    <h3>專案結構圖</h3>
+                    <p>專案目錄結構的 Mermaid 圖表。</p>
+                </a>
+                
+                <a href="diagrams/workflow.mmd" class="doc-card">
+                    <div class="icon">🔄</div>
+                    <h3>執行流程圖</h3>
+                    <p>系統執行流程的 Mermaid 圖表。</p>
+                </a>
+                
+                <a href="diagrams/architecture.mmd" class="doc-card">
+                    <div class="icon">🏗️</div>
+                    <h3>系統架構圖</h3>
+                    <p>完整的系統架構 Mermaid 圖表。</p>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 目錄結構說明 -->
+        <div class="section">
+            <h2>📂 專案目錄結構</h2>
+            <div class="directory-structure">
+FastAPIDemo/<br>
+├── <span class="dir">app/</span>                    # 應用程式主目錄<br>
+│   ├── __init__.py<br>
+│   ├── main.py                      # FastAPI 主應用程式<br>
+│   ├── <span class="dir">routers/</span>            # 路由模組<br>
+│   │   ├── __init__.py<br>
+│   │   ├── health.py                 # 健康檢查路由<br>
+│   │   └── items.py                  # 物品管理路由<br>
+│   ├── <span class="dir">models/</span>             # 資料模型<br>
+│   │   ├── __init__.py<br>
+│   │   ├── item.py                   # 物品資料模型<br>
+│   │   └── item_store.py             # 物品儲存模組<br>
+│   └── <span class="dir">scheduler/</span>          # 排程器模組<br>
+│       ├── __init__.py<br>
+│       └── tasks.py                  # 背景任務定義<br>
+├── <span class="dir">tests/</span>                  # 測試檔案<br>
+│   ├── __init__.py<br>
+│   ├── test_health.py                # 健康檢查測試<br>
+│   └── test_items.py                  # 物品管理測試<br>
+├── <span class="dir">docs/</span>                   # 文檔<br>
+│   ├── <span class="dir">html/</span>               # HTML 頁面<br>
+│   └── <span class="dir">diagrams/</span>           # Mermaid 圖表<br>
+├── requirements.txt                  # 依賴套件<br>
+└── README.md                         # 專案說明
+            </div>
+        </div>
+        
+        <!-- 快速連結 -->
+        <div class="quick-links">
+            <h2>🔗 快速連結</h2>
+            <div class="link-grid">
+                <a href="html/project_structure.html" class="link-item">專案結構</a>
+                <a href="html/architecture.html" class="link-item">系統架構</a>
+                <a href="html/workflow.html" class="link-item">工作流程</a>
+                <a href="../README.md" class="link-item">README</a>
+                <a href="http://localhost:8000/docs" class="link-item" target="_blank">Swagger 文檔</a>
+                <a href="http://localhost:8000/redoc" class="link-item" target="_blank">ReDoc 文檔</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

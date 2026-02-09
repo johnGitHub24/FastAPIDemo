@@ -1,0 +1,33 @@
+sequenceDiagram
+    participant Client as 客戶端
+    participant API as FastAPI 應用
+    participant Router as 路由模組
+    participant Store as ItemStore
+    participant Scheduler as APScheduler
+    
+    Note over API,Scheduler: 應用啟動
+    API->>Scheduler: 啟動背景排程器
+    Scheduler->>Scheduler: 每分鐘執行任務
+    
+    Note over Client,Store: API 請求流程
+    Client->>API: GET /health
+    API->>Router: health_check()
+    Router-->>Client: {"status": "ok"}
+    
+    Client->>API: GET /items
+    API->>Router: get_items()
+    Router->>Store: get_all()
+    Store-->>Router: List[Item]
+    Router-->>Client: JSON 回應
+    
+    Client->>API: POST /items
+    API->>Router: create_item(item)
+    Router->>Store: add(name, description)
+    Store-->>Router: Item
+    Router-->>Client: JSON 回應 (201)
+    
+    Note over Scheduler: 背景任務
+    loop 每分鐘
+        Scheduler->>Scheduler: print_current_time()
+        Scheduler->>Scheduler: 記錄日誌
+    end

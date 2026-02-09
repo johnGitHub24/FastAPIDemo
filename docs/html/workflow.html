@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作流程 - FastAPI Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .mermaid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #5568d3;
+        }
+        
+        .description {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 工作流程圖</h1>
+        </header>
+        
+        <div class="content">
+            <h2>系統執行流程</h2>
+            <div class="description">
+                以下是 FastAPI Demo 的完整工作流程，展示了從應用啟動、API 請求處理到背景任務執行的完整流程。
+            </div>
+            <div class="mermaid">
+sequenceDiagram
+    participant Client as 客戶端
+    participant API as FastAPI 應用
+    participant Router as 路由模組
+    participant Store as ItemStore
+    participant Scheduler as APScheduler
+    
+    Note over API,Scheduler: 應用啟動
+    API->>Scheduler: 啟動背景排程器
+    Scheduler->>Scheduler: 每分鐘執行任務
+    
+    Note over Client,Store: API 請求流程
+    Client->>API: GET /health
+    API->>Router: health_check()
+    Router-->>Client: {"status": "ok"}
+    
+    Client->>API: GET /items
+    API->>Router: get_items()
+    Router->>Store: get_all()
+    Store-->>Router: List[Item]
+    Router-->>Client: JSON 回應
+    
+    Client->>API: POST /items
+    API->>Router: create_item(item)
+    Router->>Store: add(name, description)
+    Store-->>Router: Item
+    Router-->>Client: JSON 回應 (201)
+    
+    Note over Scheduler: 背景任務
+    loop 每分鐘
+        Scheduler->>Scheduler: print_current_time()
+        Scheduler->>Scheduler: 記錄日誌
+    end
+            </div>
+            
+            <h2>流程說明</h2>
+            <div class="description">
+                <h3>1. 應用啟動階段</h3>
+                <p>當 FastAPI 應用啟動時，會自動初始化 APScheduler 背景排程器，並開始執行定時任務。</p>
+                
+                <h3>2. API 請求處理</h3>
+                <p>當客戶端發送 API 請求時：</p>
+                <ul>
+                    <li>請求首先到達 FastAPI 應用層</li>
+                    <li>根據路由規則分發到對應的路由處理函式</li>
+                    <li>路由函式調用業務邏輯層（如 ItemStore）進行資料操作</li>
+                    <li>將結果序列化為 JSON 並回傳給客戶端</li>
+                </ul>
+                
+                <h3>3. 背景任務執行</h3>
+                <p>APScheduler 每分鐘自動執行一次背景任務，將當前時間記錄到日誌中。</p>
+            </div>
+            
+            <a href="../index.html" class="back-link">← 返回首頁</a>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系統架構 - FastAPI Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .mermaid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #5568d3;
+        }
+        
+        .description {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .api-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .api-list h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .api-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .api-method {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ 系統架構圖</h1>
+        </header>
+        
+        <div class="content">
+            <h2>系統架構圖</h2>
+            <div class="description">
+                以下是 FastAPI Demo 的完整系統架構，展示了各層級的組織關係和資料流向。
+            </div>
+            <div class="mermaid">
+graph LR
+    subgraph "FastAPI 應用層"
+        A[main.py] --> B[路由模組]
+        B --> B1[health.py]
+        B --> B2[items.py]
+    end
+    
+    subgraph "業務邏輯層"
+        B2 --> C[ItemStore]
+        C --> D[記憶體儲存]
+    end
+    
+    subgraph "資料模型層"
+        E[Item Model] --> C
+        F[ItemCreate] --> B2
+        G[ItemResponse] --> B2
+    end
+    
+    subgraph "背景任務層"
+        A --> H[APScheduler]
+        H --> I[print_current_time]
+        I --> J[日誌系統]
+    end
+    
+    subgraph "測試層"
+        K[test_health.py] --> B1
+        L[test_items.py] --> B2
+    end
+    
+    style A fill:#667eea,stroke:#333,stroke-width:2px,color:#fff
+    style H fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
+    style C fill:#f093fb,stroke:#333,stroke-width:2px
+    style K fill:#4facfe,stroke:#333,stroke-width:2px
+    style L fill:#4facfe,stroke:#333,stroke-width:2px
+            </div>
+            
+            <h2>技術棧</h2>
+            <div class="description">
+                <ul>
+                    <li><strong>FastAPI</strong>: 現代化的 Python Web 框架，提供自動 API 文檔生成</li>
+                    <li><strong>APScheduler</strong>: 背景任務排程器，支援多種觸發器</li>
+                    <li><strong>Pydantic</strong>: 資料驗證和序列化</li>
+                    <li><strong>Pytest</strong>: 測試框架</li>
+                    <li><strong>Uvicorn</strong>: ASGI 伺服器</li>
+                </ul>
+            </div>
+            
+            <h2>API 端點列表</h2>
+            <div class="api-list">
+                <h3>健康檢查</h3>
+                <div class="api-item">
+                    <span class="api-method">GET</span>
+                    <strong>/health</strong> - 回傳服務狀態
+                </div>
+                
+                <h3>物品管理</h3>
+                <div class="api-item">
+                    <span class="api-method">GET</span>
+                    <strong>/items</strong> - 取得所有物品清單
+                </div>
+                <div class="api-item">
+                    <span class="api-method">POST</span>
+                    <strong>/items</strong> - 新增一筆物品
+                </div>
+                <div class="api-item">
+                    <span class="api-method">GET</span>
+                    <strong>/items/{item_id}</strong> - 根據 ID 取得單一物品
+                </div>
+                
+                <h3>根路徑</h3>
+                <div class="api-item">
+                    <span class="api-method">GET</span>
+                    <strong>/</strong> - API 資訊
+                </div>
+            </div>
+            
+            <h2>架構層級說明</h2>
+            <div class="description">
+                <h3>FastAPI 應用層</h3>
+                <p>負責處理 HTTP 請求、路由分發和中介軟體設定。</p>
+                
+                <h3>業務邏輯層</h3>
+                <p>處理業務邏輯，包含資料儲存和操作。</p>
+                
+                <h3>資料模型層</h3>
+                <p>定義資料結構和驗證規則，使用 Pydantic 進行資料驗證。</p>
+                
+                <h3>背景任務層</h3>
+                <p>使用 APScheduler 執行定時任務，每分鐘執行一次。</p>
+                
+                <h3>測試層</h3>
+                <p>包含所有單元測試，確保功能正常運作。</p>
+            </div>
+            
+            <a href="../index.html" class="back-link">← 返回首頁</a>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

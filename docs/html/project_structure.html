@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專案結構 - FastAPI Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .mermaid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #5568d3;
+        }
+        
+        .description {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 專案結構說明</h1>
+        </header>
+        
+        <div class="content">
+            <h2>專案目錄結構圖</h2>
+            <div class="description">
+                以下是 FastAPI Demo 專案的完整目錄結構，展示了所有模組和檔案的組織方式。
+            </div>
+            <div class="mermaid">
+graph TB
+    A[FastAPIDemo] --> B[app/]
+    A --> C[tests/]
+    A --> D[docs/]
+    A --> E[requirements.txt]
+    A --> F[README.md]
+    
+    B --> B1[main.py]
+    B --> B2[routers/]
+    B --> B3[models/]
+    B --> B4[scheduler/]
+    
+    B2 --> B2a[health.py]
+    B2 --> B2b[items.py]
+    
+    B3 --> B3a[item.py]
+    B3 --> B3b[item_store.py]
+    
+    B4 --> B4a[tasks.py]
+    
+    C --> C1[test_health.py]
+    C --> C2[test_items.py]
+    
+    D --> D1[html/]
+    D --> D2[diagrams/]
+    
+    style A fill:#667eea,stroke:#333,stroke-width:3px,color:#fff
+    style B fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
+    style C fill:#f093fb,stroke:#333,stroke-width:2px
+    style D fill:#4facfe,stroke:#333,stroke-width:2px
+            </div>
+            
+            <h2>模組說明</h2>
+            <div class="description">
+                <h3>app/</h3>
+                <p>應用程式主目錄，包含所有核心程式碼。</p>
+                
+                <h3>app/main.py</h3>
+                <p>FastAPI 主應用程式，負責初始化應用、註冊路由和設定生命週期管理。</p>
+                
+                <h3>app/routers/</h3>
+                <p>路由模組目錄，包含所有 API 端點的定義。</p>
+                <ul>
+                    <li><strong>health.py</strong>: 健康檢查端點</li>
+                    <li><strong>items.py</strong>: 物品管理端點（GET/POST）</li>
+                </ul>
+                
+                <h3>app/models/</h3>
+                <p>資料模型目錄，定義資料結構和儲存邏輯。</p>
+                <ul>
+                    <li><strong>item.py</strong>: 物品資料模型（Pydantic）</li>
+                    <li><strong>item_store.py</strong>: 物品儲存模組（記憶體儲存）</li>
+                </ul>
+                
+                <h3>app/scheduler/</h3>
+                <p>排程器模組，處理背景任務。</p>
+                <ul>
+                    <li><strong>tasks.py</strong>: 背景任務定義（每分鐘執行一次）</li>
+                </ul>
+                
+                <h3>tests/</h3>
+                <p>測試檔案目錄，包含所有單元測試。</p>
+                <ul>
+                    <li><strong>test_health.py</strong>: 健康檢查端點測試</li>
+                    <li><strong>test_items.py</strong>: 物品管理端點測試</li>
+                </ul>
+                
+                <h3>docs/</h3>
+                <p>文檔目錄，包含專案文檔和圖表。</p>
+                <ul>
+                    <li><strong>html/</strong>: HTML 文檔頁面</li>
+                    <li><strong>diagrams/</strong>: Mermaid 圖表檔案</li>
+                </ul>
+            </div>
+            
+            <a href="../index.html" class="back-link">← 返回首頁</a>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+graph TB
+    A[FastAPIDemo] --> B[app/]
+    A --> C[tests/]
+    A --> D[docs/]
+    A --> E[requirements.txt]
+    A --> F[README.md]
+    
+    B --> B1[main.py]
+    B --> B2[routers/]
+    B --> B3[models/]
+    B --> B4[scheduler/]
+    
+    B2 --> B2a[health.py]
+    B2 --> B2b[items.py]
+    
+    B3 --> B3a[item.py]
+    B3 --> B3b[item_store.py]
+    
+    B4 --> B4a[tasks.py]
+    
+    C --> C1[test_health.py]
+    C --> C2[test_items.py]
+    
+    D --> D1[html/]
+    D --> D2[diagrams/]
+    
+    style A fill:#667eea,stroke:#333,stroke-width:3px,color:#fff
+    style B fill:#764ba2,stroke:#333,stroke-width:2px,color:#fff
+    style C fill:#f093fb,stroke:#333,stroke-width:2px
+    style D fill:#4facfe,stroke:#333,stroke-width:2px
